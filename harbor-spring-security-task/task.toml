@@ -1,0 +1,24 @@
+schema_version = "1.0"
+
+[task]
+name = "local/spring-security-public-auth-endpoint"
+version = "1.0.0"
+description = "Fix Spring Security behavior for a public credential-submission endpoint and an authenticated user endpoint that always returns 401."
+keywords = ["java", "spring-boot", "spring-security", "h2", "authorization", "bug-fix"]
+
+[metadata]
+difficulty = "easy"
+category = "software-engineering"
+tags = ["java", "spring-boot", "security", "debugging"]
+
+[agent]
+timeout_sec = 900.0
+
+[verifier]
+timeout_sec = 180.0
+
+[environment]
+cpus = 2
+memory_mb = 3072
+
+[solution]

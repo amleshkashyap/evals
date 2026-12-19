@@ -1,8 +1,11 @@
 package com.askable.whoami.config;
 
+import dev.sentinel.starter.SentinelEventCaptureFilter;
+import dev.sentinel.starter.SentinelSecurityConfigurer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -32,7 +35,7 @@ public class SecurityConfiguration {
     }
 
     @Bean
-    public SecurityFilterChain filterChain(HttpSecurity httpSecurity) throws Exception {
+    public SecurityFilterChain filterChain(HttpSecurity httpSecurity, SentinelEventCaptureFilter sentinelFilter) throws Exception {
         httpSecurity
                 .csrf(csrf -> csrf.disable())
                 .headers(headers -> headers.frameOptions(frame -> frame.sameOrigin()))
@@ -51,6 +54,10 @@ public class SecurityConfiguration {
                         .invalidateHttpSession(true)
                         .deleteCookies("JSESSIONID")
                         .logoutSuccessHandler((req, res, auth) -> res.setStatus(200))
+                )
+                .with(
+                        SentinelSecurityConfigurer.sentinel().captureWith(sentinelFilter),
+                        Customizer.withDefaults()
                 );
 
         return httpSecurity.build();
